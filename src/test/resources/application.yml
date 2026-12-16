@@ -7,3 +7,11 @@ kestra:
     type: local
     local:
       base-path: /tmp/unittest
+
+# The worker-controller pulled in by runner-memory starts a gRPC server in every test context.
+# In the test environment Micronaut picks its port with a check-then-bind random lookup, which
+# can collide with another socket and fail a whole test class with "Address already in use".
+# These tests never start a worker, so the server is not needed.
+grpc:
+  server:
+    enabled: false
